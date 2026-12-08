@@ -1,0 +1,4 @@
+{
+  "extends": "@meal/typescript-config/library.json",
+  "include": ["src"]
+}
