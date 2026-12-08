@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { MealFacts, MealHeading, MealMenu, mealMessages, useMeal } from 'features/meals'
 import { SchoolGate, profileMessages } from 'features/profile'
 import { MealRating } from 'features/ratings'
+import { TrayImage } from 'features/tray'
 import { Screen } from 'shared/ui/Screen/screen.index'
 import { Empty, Failure, Loading } from 'shared/ui/StateView/state-view.index'
 
@@ -24,6 +25,7 @@ function MealDetail({
   return (
     <>
       <MealHeading meal={query.meal} />
+      <TrayImage mealId={query.meal.id} dishes={query.meal.dishes.map((dish) => dish.name)} />
       <MealRating mealId={query.meal.id} date={query.meal.date} />
       <MealMenu meal={query.meal} />
       <MealFacts meal={query.meal} />
