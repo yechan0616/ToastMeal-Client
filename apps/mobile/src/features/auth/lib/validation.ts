@@ -2,7 +2,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PASSWORD_MIN = 8
 const PASSWORD_MAX = 64
 const NICKNAME_MAX = 20
-const CODE_LENGTH = 4
+const CODE_LENGTH = 6
 
 export const limits = {
   password: PASSWORD_MAX,

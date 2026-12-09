@@ -101,7 +101,7 @@ export function ResetPasswordForm({ email, code, onDone }: ResetPasswordFormProp
       isSaving={reset.isPending}
       onSubmit={(newPassword) =>
         reset.mutate(
-          { email, code, newPassword, purpose: 'reset-password' },
+          { email, code, newPassword },
           {
             onSuccess: () => {
               toast.show(authMessages.reset.done)

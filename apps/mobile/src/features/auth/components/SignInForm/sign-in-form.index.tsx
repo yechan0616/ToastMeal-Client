@@ -11,7 +11,6 @@ import { TextField, type TextFieldRef } from 'shared/ui/TextField/text-field.ind
 import { useToast } from 'shared/ui/Toast/toast.index'
 
 import { useSignIn } from '../../api/use-sign-in'
-import { HAS_EMAIL_CODES } from '../../lib/features'
 import { authMessages } from '../../lib/messages'
 import { isEmail, limits } from '../../lib/validation'
 
@@ -41,11 +40,6 @@ export function SignInForm({ onSignedIn }: SignInFormProps) {
         },
       },
     )
-  }
-
-  const handleForgot = () => {
-    if (HAS_EMAIL_CODES) router.push('/reset-password')
-    else toast.show(authMessages.reset.unavailable)
   }
 
   const clearError =
@@ -102,7 +96,11 @@ export function SignInForm({ onSignedIn }: SignInFormProps) {
         returnKeyType='done'
         onSubmitEditing={handleSubmit}
       />
-      <Button label={authMessages.signIn.forgotPassword} variant='chip' onPress={handleForgot} />
+      <Button
+        label={authMessages.signIn.forgotPassword}
+        variant='chip'
+        onPress={() => router.push('/reset-password')}
+      />
     </FormScreen>
   )
 }

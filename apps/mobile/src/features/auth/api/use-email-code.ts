@@ -1,24 +1,23 @@
 import { useMutation } from '@tanstack/react-query'
 
+import type {
+  ResetPasswordRequest,
+  SendEmailCodeRequest,
+  VerifyEmailCodeRequest,
+} from '@meal/api-types'
+
 import { apiFetch } from 'shared/api/client'
 
-export type EmailCodePurpose = 'sign-up' | 'reset-password'
-
-type SendCodeRequest = { email: string; purpose: EmailCodePurpose }
-type VerifyCodeRequest = SendCodeRequest & { code: string }
-type ResetPasswordRequest = VerifyCodeRequest & { newPassword: string }
-
-// Planned endpoints; they are only called when HAS_EMAIL_CODES is on.
 export function useSendEmailCode() {
   return useMutation({
-    mutationFn: (body: SendCodeRequest) =>
+    mutationFn: (body: SendEmailCodeRequest) =>
       apiFetch<void>('/api/v1/auth/email-codes', { method: 'POST', body }),
   })
 }
 
 export function useVerifyEmailCode() {
   return useMutation({
-    mutationFn: (body: VerifyCodeRequest) =>
+    mutationFn: (body: VerifyEmailCodeRequest) =>
       apiFetch<void>('/api/v1/auth/email-codes/verify', { method: 'POST', body }),
   })
 }

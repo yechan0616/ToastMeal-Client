@@ -10,7 +10,9 @@ export default function SignUpVerifyScreen() {
     <EmailCodeForm
       email={email}
       purpose='sign-up'
-      onVerified={() => router.push({ pathname: '/sign-up/password', params: { nickname, email } })}
+      onVerified={(code) =>
+        router.push({ pathname: '/sign-up/password', params: { nickname, email, code } })
+      }
     />
   )
 }

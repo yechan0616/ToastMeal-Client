@@ -1,29 +1,52 @@
 import { useRouter } from 'expo-router'
 import { useRef, useState } from 'react'
 
+import { errorCode, errorMessage } from 'shared/lib/messages'
 import { FormScreen } from 'shared/ui/FormScreen/form-screen.index'
 import { PromptLink } from 'shared/ui/PromptLink/prompt-link.index'
 import { TextField, type TextFieldRef } from 'shared/ui/TextField/text-field.index'
+import { useToast } from 'shared/ui/Toast/toast.index'
 
+import { useSendEmailCode } from '../../api/use-email-code'
 import { authMessages } from '../../lib/messages'
 import { isEmail, isNickname, limits } from '../../lib/validation'
 
 export type SignUpProfile = { nickname: string; email: string }
 
+const EMAIL_ERRORS = new Set(['AUTH_EMAIL_TAKEN', 'AUTH_EMAIL_INVALID'])
+
 type SignUpFormProps = {
-  onNext: (profile: SignUpProfile) => void
+  onSent: (profile: SignUpProfile) => void
 }
 
-export function SignUpForm({ onNext }: SignUpFormProps) {
+// Sending the code also checks the email, so a taken address is caught on this step.
+export function SignUpForm({ onSent }: SignUpFormProps) {
   const router = useRouter()
+  const toast = useToast()
+  const send = useSendEmailCode()
   const [nickname, setNickname] = useState('')
   const [email, setEmail] = useState('')
+  const [hasEmailError, setHasEmailError] = useState(false)
   const emailRef = useRef<TextFieldRef>(null)
 
   const canSubmit = isNickname(nickname) && isEmail(email)
 
   const handleSubmit = () => {
-    if (canSubmit) onNext({ nickname: nickname.trim(), email: email.trim() })
+    if (!canSubmit || send.isPending) return
+    const profile = { nickname: nickname.trim(), email: email.trim() }
+    send.mutate(
+      { email: profile.email, purpose: 'sign-up' },
+      {
+        onSuccess: () => {
+          toast.show(authMessages.emailCode.sent)
+          onSent(profile)
+        },
+        onError: (error) => {
+          setHasEmailError(EMAIL_ERRORS.has(errorCode(error)))
+          toast.show(errorMessage(error, authMessages.problem))
+        },
+      },
+    )
   }
 
   return (
@@ -36,7 +59,12 @@ export function SignUpForm({ onNext }: SignUpFormProps) {
           onPress={() => router.dismissTo('/sign-in')}
         />
       }
-      cta={{ label: authMessages.signUp.next, onPress: handleSubmit, isDisabled: !canSubmit }}
+      cta={{
+        label: authMessages.signUp.next,
+        onPress: handleSubmit,
+        isDisabled: !canSubmit,
+        isLoading: send.isPending,
+      }}
     >
       <TextField
         label={authMessages.field.nickname}
@@ -54,7 +82,11 @@ export function SignUpForm({ onNext }: SignUpFormProps) {
         label={authMessages.field.email}
         placeholder={authMessages.field.emailPlaceholder}
         value={email}
-        onChangeText={setEmail}
+        onChangeText={(value) => {
+          setHasEmailError(false)
+          setEmail(value)
+        }}
+        hasError={hasEmailError}
         keyboardType='email-address'
         textContentType='emailAddress'
         autoComplete='email'
