@@ -13,10 +13,11 @@ import type { SignUpProfile } from '../SignUpForm/sign-up-form.index'
 
 type SignUpPasswordFormProps = {
   profile: SignUpProfile
+  code: string
   onSignedIn: (session: UserSession) => void
 }
 
-export function SignUpPasswordForm({ profile, onSignedIn }: SignUpPasswordFormProps) {
+export function SignUpPasswordForm({ profile, code, onSignedIn }: SignUpPasswordFormProps) {
   const router = useRouter()
   const toast = useToast()
   const signUp = useSignUp({
@@ -33,7 +34,7 @@ export function SignUpPasswordForm({ profile, onSignedIn }: SignUpPasswordFormPr
       isSaving={signUp.isPending}
       onSubmit={(password) =>
         signUp.mutate(
-          { ...profile, password },
+          { ...profile, code, password },
           { onError: (error) => toast.show(errorMessage(error, authMessages.problem)) },
         )
       }

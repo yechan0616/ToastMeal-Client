@@ -1,4 +1,3 @@
-export { useSendEmailCode } from './api/use-email-code'
 export { useSignOut } from './api/use-sign-out'
 export { EmailCodeForm } from './components/EmailCodeForm/email-code-form.index'
 export { ResetPasswordForm } from './components/ResetPasswordForm/reset-password-form.index'
@@ -7,5 +6,3 @@ export { SessionProvider, useSession } from './components/SessionProvider/sessio
 export { SignInForm } from './components/SignInForm/sign-in-form.index'
 export { SignUpForm, type SignUpProfile } from './components/SignUpForm/sign-up-form.index'
 export { SignUpPasswordForm } from './components/SignUpPasswordForm/sign-up-password-form.index'
-export { HAS_EMAIL_CODES } from './lib/features'
-export { authMessages } from './lib/messages'

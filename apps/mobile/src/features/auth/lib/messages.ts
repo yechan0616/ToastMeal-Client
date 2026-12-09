@@ -27,7 +27,6 @@ export const authMessages = {
     next: '다음',
     submit: '변경하기',
     done: '비밀번호를 변경했어요',
-    unavailable: '비밀번호 찾기는 아직 준비 중이에요',
   },
   prompt: {
     toSignUp: '처음이신가요?',
@@ -46,7 +45,7 @@ export const authMessages = {
     passwordConfirmPlaceholder: '비밀번호를 다시 입력해주세요',
     newPassword: '새 비밀번호',
     code: '인증코드',
-    codePlaceholder: '인증코드 4자리',
+    codePlaceholder: '인증코드 6자리',
   },
   passwordMismatch: '비밀번호가 일치하지 않아요',
   problem: {
@@ -54,7 +53,8 @@ export const authMessages = {
     AUTH_EMAIL_INVALID: '이메일 형식을 확인해 주세요',
     AUTH_EMAIL_TAKEN: '이미 사용중인 이메일이에요',
     AUTH_PASSWORD_WEAK: '비밀번호는 8~64자이고 이메일을 포함할 수 없어요',
-    AUTH_EMAIL_CODE_INVALID: '인증코드가 잘못되었어요',
+    AUTH_EMAIL_CODE_INVALID: '인증코드가 잘못되었거나 만료되었어요',
+    AUTH_EMAIL_CODE_TOO_SOON: '잠시 뒤에 다시 요청해 주세요',
     USER_NICKNAME_INVALID: '닉네임은 1~20자로 입력해 주세요',
   } as Record<string, string>,
 } as const
