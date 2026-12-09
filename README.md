@@ -9,21 +9,7 @@ ToastMeal is a school meal app for students in Korea. It shows your school's wee
 ## Key features
 
 - **Weekly meals** — Monday-to-Friday menus for each meal, with allergy info and calories.
-
-  _Screenshot: TODO_
-
 - **Meal ratings** — Rate a meal out of five stars and see your school's average.
-
-  _Screenshot: TODO_
-
 - **AI tray image** — Generate a picture of the meal on a tray from that day's menu, using Google Gemini.
-
-  _Screenshot: TODO_
-
 - **School board** — Posts and comments for students at the same school.
-
-  _Screenshot: TODO_
-
 - **Email sign-up** — Create an account or reset your password with a 6-digit email code (codes are printed to the server log for now).
-
-  _Screenshot: TODO_
